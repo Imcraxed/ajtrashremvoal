@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&J Trash Removal – Reliable. Fast. Affordable.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--black: #0d0d0d;
+--charcoal: #1a1a1a;
+--steel: #2c2c2c;
+/* Updated to Safety Orange */
+--orange: #ff6b00;
+--orange-dim: #e65a00;
+--white: #f4f4f0;
+--gray: #888;
+--light-gray: #d4d4cc;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(--black);
+color: var(--white);
+font-family: 'DM Sans', sans-serif;
+font-size: 16px;
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+display: flex; align-items: center; justify-content: space-between;
+padding: 0 5%;
+height: 70px;
+background: rgba(13,13,13,0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(255,107,0,0.15);
+}
+.nav-logo {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 1.7rem;
+letter-spacing: 2px;
+color: var(--orange);
+text-decoration: none;
+}
+.nav-logo span { color: var(--white); }
+nav ul { list-style: none; display: flex; gap: 2rem; }
+nav ul a {
+text-decoration: none; color: var(--light-gray);
+font-size: 0.85rem; font-weight: 500; letter-spacing: 1px;
+text-transform: uppercase;
+transition: color 0.2s;
+}
+nav ul a:hover { color: var(--orange); }
+.nav-cta {
+background: var(--orange); color: var(--black) !important;
+padding: 8px 20px; border-radius: 4px; font-weight: 700 !important;
+transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--orange-dim) !important; }
+
+/* ── HERO ── */
+#hero {
+min-height: 100vh;
+display: flex; flex-direction: column; justify-content: center;
+padding: 120px 5% 80px;
+position: relative;
+overflow: hidden;
+}
+.hero-bg {
+position: absolute; inset: 0;
+background:
+radial-gradient(ellipse 60% 60% at 80% 50%, rgba(255,107,0,0.07) 0%, transparent 70%),
+repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.02) 60px),
+repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.02) 60px);
+z-index: 0;
+}
+.hero-badge {
+display: inline-block;
+background: rgba(255,107,0,0.12);
+border: 1px solid rgba(255,107,0,0.4);
+color: var(--orange);
+font-size: 0.75rem; font-weight: 700;
+letter-spacing: 2px; text-transform: uppercase;
+padding: 6px 16px; border-radius: 999px;
+margin-bottom: 1.5rem;
+position: relative; z-index: 1;
+animation: fadeUp 0.6s ease both;
+}
+.hero-headline {
+font-family: 'Bebas Neue', sans-serif;
+font-size: clamp(4rem, 10vw, 9rem);
+line-height: 0.92;
+letter-spacing: 2px;
+position: relative; z-index: 1;
+animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-headline .accent { color: var(--orange); }
+.hero-sub {
+margin-top: 1.8rem;
+font-size: 1.15rem; font-weight: 300;
+color: var(--light-gray);
+max-width: 520px;
+position: relative; z-index: 1;
+animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-actions {
+display: flex; gap: 1rem; flex-wrap: wrap;
+margin-top: 2.5rem;
+position: relative; z-index: 1;
+animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn-primary {
+background: var(--orange); color: var(--black);
+font-family: 'DM Sans', sans-serif;
+font-size: 0.95rem; font-weight: 700;
+padding: 14px 32px; border-radius: 4px;
+text-decoration: none; letter-spacing: 0.5px;
+transition: background 0.2s, transform 0.15s;
+display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--orange-dim); transform: translateY(-2px); }
+.btn-secondary {
+background: transparent; color: var(--white);
+font-family: 'DM Sans', sans-serif;
+font-size: 0.95rem; font-weight: 500;
+padding: 14px 32px; border-radius: 4px;
+text-decoration: none; border: 1px solid rgba(255,255,255,0.25);
+transition: border-color 0.2s, transform 0.15s;
+display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+.hero-stats {
+display: flex; gap: 3rem; flex-wrap: wrap;
+margin-top: 4rem;
+position: relative; z-index: 1;
+animation: fadeUp 0.7s 0.4s ease both;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-num {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 2.8rem; color: var(--orange); line-height: 1;
+}
+.stat-label { font-size: 0.8rem; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+/* ── SECTION BASE ── */
+section { padding: 100px 5%; }
+.section-tag {
+display: inline-block;
+font-size: 0.72rem; font-weight: 700;
+letter-spacing: 3px; text-transform: uppercase;
+color: var(--orange);
+margin-bottom: 0.8rem;
+}
+.section-title {
+font-family: 'Bebas Neue', sans-serif;
+font-size: clamp(2.5rem, 5vw, 4rem);
+line-height: 1;
+letter-spacing: 1px;
+margin-bottom: 1rem;
+}
+.section-sub {
+font-size: 1rem; color: var(--light-gray);
+max-width: 500px; font-weight: 300;
+margin-bottom: 3.5rem;
+}
+
+/* ── SERVICES ── */
+#services { background: var(--charcoal); }
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1.5px;
+}
+.service-card {
+background: var(--steel);
+padding: 2.5rem 2rem;
+position: relative; overflow: hidden;
+transition: background 0.25s;
+}
+.service-card:hover { background: #353535; }
+.service-card::before {
+content: '';
+position: absolute; top: 0; left: 0; right: 0; height: 3px;
+background: var(--orange);
+transform: scaleX(0); transform-origin: left;
+transition: transform 0.3s ease;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-icon {
+font-size: 2.2rem; margin-bottom: 1.2rem;
+display: block;
+}
+.service-name {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 1.5rem; letter-spacing: 1px;
+margin-bottom: 0.6rem;
+}
+.service-desc { font-size: 0.9rem; color: var(--light-gray); font-weight: 300; line-height: 1.7; }
+
+/* ── WHY US ── */
+#why { background: var(--black); }
+.why-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2rem;
+}
+.why-item {
+display: flex; gap: 1.2rem; align-items: flex-start;
+padding: 2rem;
+border: 1px solid rgba(255,255,255,0.07);
+border-radius: 6px;
+transition: border-color 0.25s;
+}
+.why-item:hover { border-color: rgba(255,107,0,0.35); }
+.why-num {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 3rem; color: rgba(255,107,0,0.18);
+line-height: 1; flex-shrink: 0; width: 52px;
+text-align: right;
+}
+.why-content h3 {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 1.3rem; letter-spacing: 0.5px;
+margin-bottom: 0.4rem;
+}
+.why-content p { font-size: 0.88rem; color: var(--light-gray); font-weight: 300; line-height: 1.7; }
+
+/* ── REVIEWS ── */
+#reviews { background: var(--charcoal); }
+.reviews-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 1.5rem;
+}
+.review-card {
+background: var(--black);
+padding: 2rem;
+border-radius: 6px;
+border: 1px solid rgba(255,255,255,0.07);
+position: relative;
+transition: transform 0.2s, border-color 0.2s;
+}
+.review-card:hover { transform: translateY(-4px); border-color: rgba(255,107,0,0.25); }
+.review-stars { color: var(--orange); font-size: 1rem; letter-spacing: 2px; margin-bottom: 1rem; }
+.review-text {
+font-size: 0.92rem; color: var(--light-gray);
+font-style: italic; font-weight: 300;
+line-height: 1.75;
+margin-bottom: 1.5rem;
+}
+.review-text::before { content: '\201C'; font-size: 1.5rem; color: var(--orange); line-height: 0; vertical-align: -0.3em; margin-right: 2px; }
+.review-author { display: flex; align-items: center; gap: 0.8rem; }
+.author-avatar {
+width: 40px; height: 40px; border-radius: 50%;
+background: var(--steel);
+display: flex; align-items: center; justify-content: center;
+font-family: 'Bebas Neue', sans-serif;
+font-size: 1.1rem; color: var(--orange);
+flex-shrink: 0;
+}
+.author-name { font-weight: 700; font-size: 0.9rem; }
+.author-location { font-size: 0.78rem; color: var(--gray); }
+
+/* ── CONTACT ── */
+#contact {
+background: var(--black);
+position: relative; overflow: hidden;
+}
+#contact::before {
+content: '';
+position: absolute; inset: 0;
+background: radial-gradient(ellipse 50% 70% at 100% 50%, rgba(255,107,0,0.05) 0%, transparent 70%);
+pointer-events: none;
+}
+.contact-layout {
+display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+align-items: start;
+}
+.contact-item {
+display: flex; gap: 1.2rem; align-items: flex-start;
+margin-bottom: 2rem;
+}
+.contact-icon {
+width: 48px; height: 48px; border-radius: 8px;
+background: rgba(255,107,0,0.1);
+border: 1px solid rgba(255,107,0,0.3);
+display: flex; align-items: center; justify-content: center;
+font-size: 1.3rem; flex-shrink: 0;
+}
+.contact-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray); margin-bottom: 4px; }
+.contact-value { font-size: 1.05rem; font-weight: 500; }
+.contact-value a { color: var(--white); text-decoration: none; transition: color 0.2s; }
+.contact-value a:hover { color: var(--orange); }
+.contact-highlight {
+background: var(--orange);
+color: var(--black);
+padding: 2.5rem;
+border-radius: 8px;
+}
+.contact-highlight h3 {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 2rem; letter-spacing: 1px; margin-bottom: 0.5rem;
+}
+.contact-highlight p { font-size: 0.95rem; font-weight: 400; margin-bottom: 1.5rem; color: rgba(0,0,0,0.7); }
+.contact-phone {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 2.4rem; letter-spacing: 2px;
+color: var(--black);
+display: block; text-decoration: none;
+transition: opacity 0.2s;
+}
+.contact-phone:hover { opacity: 0.75; }
+
+/* ── FOOTER ── */
+footer {
+background: var(--charcoal);
+padding: 2rem 5%;
+display: flex; align-items: center; justify-content: space-between;
+flex-wrap: wrap; gap: 1rem;
+border-top: 1px solid rgba(255,255,255,0.07);
+}
+.footer-logo {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 1.4rem; letter-spacing: 2px;
+color: var(--orange);
+}
+.footer-copy { font-size: 0.8rem; color: var(--gray); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+opacity: 0; transform: translateY(30px);
+transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+nav ul { display: none; }
+.why-grid { grid-template-columns: 1fr; }
+.contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+.hero-stats { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#hero" class="nav-logo">A<span>&</span>J</a>
+<ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#why">Why Us</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+</ul>
+</nav>
+
+<section id="hero">
+<div class="hero-bg"></div>
+<div class="hero-badge">🗑️  Serving Syracuse, NY & surrounding areas</div>
+<h1 class="hero-headline">
+A<span class="accent">&</span>J<br>TRASH<br>REMOVAL
+</h1>
+<p class="hero-sub">Fast, dependable junk and trash removal services for homes and businesses. We haul it — you forget it.</p>
+<div class="hero-actions">
+<a href="tel:8458019290" class="btn-primary">📞  Call Now: (845) 801-9290</a>
+<a href="#services" class="btn-secondary">View Services ↓</a>
+</div>
+<div class="hero-stats">
+<div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Jobs Completed</span></div>
+<div class="stat-item"><span class="stat-num">5★</span><span class="stat-label">Avg. Rating</span></div>
+<div class="stat-item"><span class="stat-num">Same</span><span class="stat-label">Day Available</span></div>
+<div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Satisfaction</span></div>
+</div>
+</section>
+
+<section id="services">
+<div class="reveal">
+<span class="section-tag">What We Do</span>
+<h2 class="section-title">Our Services</h2>
+<p class="section-sub">No job too big or too small. We handle it all so you don't have to.</p>
+</div>
+<div class="services-grid reveal">
+<div class="service-card">
+<span class="service-icon">🏠</span>
+<div class="service-name">Residential Cleanouts</div>
+<p class="service-desc">Full home and room cleanouts, estate clearances, and garage clean-ups. We leave your space spotless.</p>
+</div>
+<div class="service-card">
+<span class="service-icon">🏢</span>
+<div class="service-name">Commercial Removal</div>
+<p class="service-desc">Office cleanouts, retail disposal, and construction debris hauled away quickly and professionally.</p>
+</div>
+<div class="service-card">
+<span class="service-icon">🛋️</span>
+<div class="service-name">Furniture & Appliances</div>
+<p class="service-desc">Old couches, refrigerators, mattresses, and more — we carry it out and dispose of it responsibly.</p>
+</div>
+<div class="service-card">
+<span class="service-icon">🏗️</span>
+<div class="service-name">Construction Debris</div>
+<p class="service-desc">Post-renovation waste, drywall, wood scraps, tile, and more cleared fast from your job site.</p>
+</div>
+<div class="service-card">
+<span class="service-icon">🌿</span>
+<div class="service-name">Yard & Landscaping Waste</div>
+<p class="service-desc">Brush, branches, leaves, and yard waste removed and hauled away after any outdoor project.</p>
+</div>
+<div class="service-card">
+<span class="service-icon">⚡</span>
+<div class="service-name">Same-Day Service</div>
+<p class="service-desc">Need it gone today? We offer same-day and emergency pickups when you need us most. Just call.</p>
+</div>
+</div>
+</section>
+
+<section id="why">
+<div class="reveal">
+<span class="section-tag">Why A&J</span>
+<h2 class="section-title">Why Choose Us</h2>
+<p class="section-sub">We're a local team that takes pride in every haul. Here's what sets us apart.</p>
+</div>
+<div class="why-grid reveal">
+<div class="why-item">
+<div class="why-num">01</div>
+<div class="why-content">
+<h3>Fast & Reliable</h3>
+<p>We show up on time, every time. Flexible scheduling with same-day availability means no waiting around.</p>
+</div>
+</div>
+<div class="why-item">
+<div class="why-num">02</div>
+<div class="why-content">
+<h3>Honest Pricing</h3>
+<p>No hidden fees. We give you a straight quote upfront so you always know exactly what you're paying.</p>
+</div>
+</div>
+<div class="why-item">
+<div class="why-num">03</div>
+<div class="why-content">
+<h3>Local & Trusted</h3>
+<p>We're your neighbors. A&J is a community-based business built on word-of-mouth and five-star service.</p>
+</div>
+</div>
+<div class="why-item">
+<div class="why-num">04</div>
+<div class="why-content">
+<h3>Responsible Disposal</h3>
+<p>We sort items for donation and recycling whenever possible — keeping usable goods out of landfills.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="reveal">
+<span class="section-tag">Customer Reviews</span>
+<h2 class="section-title">What People Say</h2>
+<p class="section-sub">Don't take our word for it — hear it from the customers we've served.</p>
+</div>
+<div class="reviews-grid reveal">
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<p class="review-text">A&J cleared out my entire garage in under two hours. Super professional, friendly, and the price was better than anyone else I called. Will absolutely use again!</p>
+<div class="review-author">
+<div class="author-avatar">MR</div>
+<div><div class="author-name">Mike R.</div><div class="author-location">Syracuse, NY</div></div>
+</div>
+</div>
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<p class="review-text">I needed a same-day pickup after my renovation and they came through with no hassle. Took everything, left the space clean. Couldn't be happier — highly recommend!</p>
+<div class="review-author">
+<div class="author-avatar">SL</div>
+<div><div class="author-name">Sandra L.</div><div class="author-location">Camillus, NY</div></div>
+</div>
+</div>
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<p class="review-text">Used A&J for a full estate cleanout. They were respectful, efficient, and got the job done in one trip. Fair pricing and great communication throughout. 10/10!</p>
+<div class="review-author">
+<div class="author-avatar">DT</div>
+<div><div class="author-name">David T.</div><div class="author-location">Cicero, NY</div></div>
+</div>
+</div>
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<p class="review-text">These guys hauled away three old appliances and a pile of yard debris. Fast, polite, and left no mess behind. Called in the morning, it was done by afternoon. Love them!</p>
+<div class="review-author">
+<div class="author-avatar">JM</div>
+<div><div class="author-name">Jackie M.</div><div class="author-location">Liverpool, NY</div></div>
+</div>
+</div>
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<p class="review-text">Had a ton of construction junk from a bathroom remodel. A&J quoted me a reasonable price, showed up exactly on time, and cleared everything quickly. Stellar service.</p>
+<div class="review-author">
+<div class="author-avatar">RC</div>
+<div><div class="author-name">Robert C.</div><div class="author-location">East Syracuse, NY</div></div>
+</div>
+</div>
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<p class="review-text">I've used other junk removal companies before, but A&J is on a different level. On time, hardworking, and genuinely nice people. They're my go-to from now on!</p>
+<div class="review-author">
+<div class="author-avatar">TN</div>
+<div><div class="author-name">Tanya N.</div><div class="author-location">Baldwinsville, NY</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact-layout">
+<div class="reveal">
+<span class="section-tag">Get In Touch</span>
+<h2 class="section-title">Contact Us</h2>
+<p class="section-sub">Ready to get rid of the junk? Reach out and we'll get you a free, no-obligation quote.</p>
+
+<div class="contact-item">
+<div class="contact-icon">📞</div>
+<div>
+<div class="contact-label">Phone</div>
+<div class="contact-value"><a href="tel:8458019290">(845) 801-9290</a></div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">🕐</div>
+<div>
+<div class="contact-label">Hours</div>
+<div class="contact-value">Mon – Sat: 7:00 AM – 7:00 PM<br>Sunday: By Appointment</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">📍</div>
+<div>
+<div class="contact-label">Service Area</div>
+<div class="contact-value">Syracuse, NY & Surrounding Areas</div>
+</div>
+</div>
+</div>
+
+<div class="reveal">
+<div class="contact-highlight">
+<h3>Ready to Haul?</h3>
+<p>Give us a call for a free quote. Same-day service often available!</p>
+<a href="tel:8458019290" class="contact-phone">(845) 801-9290</a>
+<div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid rgba(0,0,0,0.15);">
+<p style="font-size:0.85rem; font-weight:600; color:rgba(0,0,0,0.6); margin-bottom: 0.3rem;">⚡ FAST RESPONSE GUARANTEED</p>
+<p style="font-size:0.85rem; color:rgba(0,0,0,0.6);">We typically respond within 30 minutes during business hours.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-logo">A&J TRASH REMOVAL</div>
+<div class="footer-copy">© 2025 A&J Trash Removal. All rights reserved.  ·  (845) 801-9290</div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(e => {
+if (e.isIntersecting) { e.target.classList.add('visible'); }
+});
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
